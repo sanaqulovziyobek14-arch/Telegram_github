@@ -1,20 +1,30 @@
-# This is a sample Python script.
+import asyncio
+import logging
+import sys
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+from aiogram import Bot, Dispatcher
+from aiogram.client.default import DefaultBotProperties
+from aiogram.enums import ParseMode
+from aiogram.filters import CommandStart
+from aiogram.types import Message
 
+from config import settings
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
-
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+dp = Dispatcher()
 
 
-# git config --global user.email "sanaqulovziyobek14@gmail.com"
-# git config --global user.name "Ziyobek Sanaqulov"
+@dp.message(CommandStart())
+async def start_handler(message: Message) -> None:
+    await message.answer('Xush kelibsiz!')
+
+    await message.answer('Viloyatlar')
+
+
+async def main() -> None:
+    bot = Bot(settings.TELEGRAM_BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+    await dp.start_polling(bot)
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, stream=sys.stdout)
+    asyncio.run(main())
